@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jarridxjackson/stoit-sdk/schema/stoit.schema.json",
+  "title": "STOIT tool manifest (stoit.json)",
+  "description": "Describes a tool so STOIT can list it, pitch it and open it for the right tasks. Checked by Stoit.validateManifest.",
+  "type": "object",
+  "required": ["stoit", "id", "name", "tagline", "pitch"],
+  "properties": {
+    "stoit": { "const": "1", "description": "Spec version." },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,40}$", "description": "Stable id, e.g. \"ai-stylist\"." },
+    "name": { "type": "string", "maxLength": 60 },
+    "icon": { "type": "string", "maxLength": 8, "description": "An emoji." },
+    "tagline": { "type": "string", "maxLength": 140, "description": "One line on the painful problem it solves." },
+    "url": { "type": "string", "format": "uri", "description": "Where the tool is published (https)." },
+    "repo": { "type": "string", "format": "uri" },
+    "version": { "type": "string" },
+    "author": { "type": "string" },
+    "pitch": {
+      "type": "object",
+      "required": ["villain", "whys", "save"],
+      "properties": {
+        "villain": {
+          "type": "object",
+          "required": ["name", "scene"],
+          "properties": {
+            "name": { "type": "string", "maxLength": 60, "description": "Name the problem, e.g. \"The Closet Standoff\"." },
+            "emoji": { "type": "string", "maxLength": 8 },
+            "scene": { "type": "string", "maxLength": 320, "description": "The pain, told in a sentence or two." }
+          }
+        },
+        "whys": {
+          "type": "array", "minItems": 5, "maxItems": 5,
+          "description": "Five reasons, each a level deeper. Strings, or { q, a }.",
+          "items": {
+            "anyOf": [
+              { "type": "string", "maxLength": 280 },
+              { "type": "object", "required": ["a"], "properties": { "q": { "type": "string", "maxLength": 90 }, "a": { "type": "string", "maxLength": 280 } } }
+            ]
+          }
+        },
+        "save": {
+          "type": "object",
+          "properties": {
+            "hours": { "type": "number", "minimum": 0, "description": "Hours saved per month." },
+            "money": { "type": "number", "minimum": 0, "description": "Money saved or earned per month (USD)." },
+            "basis": { "type": "string", "maxLength": 200, "description": "How you worked it out." }
+          }
+        },
+        "howTo": { "type": "array", "items": { "type": "string", "maxLength": 160 } },
+        "bestFor": { "type": "string", "maxLength": 140 }
+      }
+    },
+    "helpsWith": {
+      "type": "object",
+      "properties": {
+        "types": { "type": "array", "items": { "enum": ["idea", "goal", "habit", "action", "timeblock", "content"] } },
+        "keywords": { "type": "array", "items": { "type": "string", "maxLength": 40 }, "description": "Words in a task's title or steps that mean this tool can help." }
+      }
+    },
+    "inputs": { "type": "array", "items": { "enum": ["task", "event", "steps", "notes", "location", "weather"] } },
+    "outputs": {
+      "type": "array",
+      "items": { "type": "object", "properties": { "type": { "enum": ["text", "choice", "list", "file", "link", "number", "checklist"] }, "label": { "type": "string", "maxLength": 60 } } }
+    },
+    "privacy": { "type": "string", "maxLength": 280, "description": "Where people's data is kept." }
+  }
+}

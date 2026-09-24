@@ -1,0 +1,13 @@
+{
+  "name": "stoit-sdk",
+  "version": "1.0.0",
+  "description": "Connect any app to STOIT, or run it on its own. One file, no dependencies.",
+  "main": "stoit-sdk.js",
+  "files": ["stoit-sdk.js", "schema/stoit.schema.json"],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": ["stoit", "productivity", "tools", "sdk", "integration"],
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
