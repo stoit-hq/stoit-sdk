@@ -91,7 +91,17 @@
       }
       return 0;
     };
-    const hit = (i, len) => ({ id: spec.id, label: spec.label, heard: t.slice(i, i + len).join(' '), rest: t.slice(i + len).join(' ') });
+    // `rest` keeps the person's own words and casing ("Yo twin, what should I post?" → "what should I post").
+    const restAfter = (count) => {
+      const raw = String(transcript).replace(/[’‘`]/g, "'");
+      const re = /[a-z0-9']+/gi;
+      let m, seen = 0, end = 0;
+      while (seen < count && (m = re.exec(raw))) {
+        if (m[0].replace(/^'+|'+$/g, '')) { seen += 1; end = m.index + m[0].length; }
+      }
+      return raw.slice(end).replace(/^[^\p{L}\p{N}]+/u, '').replace(/[\s.!?…]+$/, '').trim();
+    };
+    const hit = (i, len) => ({ id: spec.id, label: spec.label, heard: t.slice(i, i + len).join(' '), rest: restAfter(i + len) });
     for (let i = 0; i < t.length; i++) {
       if (!greet.length) {
         const n = nameAt(i);

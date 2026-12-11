@@ -62,6 +62,8 @@ test('what comes after the wake word is kept, so the call can start there', () =
   assert.equal(m.rest, "what's next today");
   assert.equal(V.matchWake('so um hey twin start my workout', 'hey-twin').rest, 'start my workout');
   assert.equal(V.matchWake('hey stow it what time is it', 'hey-stoit').rest, 'what time is it');
+  assert.equal(V.matchWake('Yo twin, what should I post on Instagram?', 'yo-twin').rest, 'what should I post on Instagram');
+  assert.equal(V.matchWake("Hey twin… I'm stuck, help.", 'hey-twin').rest, "I'm stuck, help");
 });
 
 test('near misses and other phrases do not wake it', () => {
