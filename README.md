@@ -93,6 +93,52 @@ The `pitch` is the same story STOIT's Sto showcase tells: **the villain** (the p
 | `Stoit.listen(fn, { origins, sessions })` | Receives results from popups or iframes. Returns an unsubscribe function. |
 | `Stoit.readResult(location)` | Reads a result that came back by redirect. |
 
+## 4. Voice: wake words and a call with your twin
+
+`stoit-voice.js` gives every app the same hands-free start: say the wake word while the app is open and a call with your twin begins. Each person has their own twin; the app supplies the `ask` function that answers.
+
+| Wake word | Default in |
+|---|---|
+| Hey twin | Every app, unless it sets its own |
+| Hey STOIT | STOIT |
+| Yo twin, Ay twin | Pick in settings |
+| Custom ("Hey Jar") | Pick in settings |
+
+```html
+<script src="stoit-voice.js"></script>
+<script>
+  const choice = StoitVoice.loadChoice(localStorage, 'hey-twin');  // their pick, or this app's default
+  const wake = StoitVoice.createWake({ phrase: choice, onWake: ({ rest }) => call(rest) });
+  // Turn it on from a tap the first time, so the browser can ask for the mic:
+  onToggle(() => { StoitVoice.saveChoice(localStorage, { ...choice, on: true }); wake.start(); });
+  if (choice.on) wake.start();                                     // later visits start on their own
+
+  function call(first) {
+    StoitVoice.createCall({
+      first,                                                       // "Yo twin, what's next?" → answers "what's next"
+      ask: async (text, history) => myTwin(text, history),         // your twin's reply, as text
+      onLine: ({ who, text }) => show(who, text),
+      onEnd: () => wake.resume(),
+    }).start();
+  }
+</script>
+```
+
+In a bundled app: `import StoitVoice from 'stoit-sdk/voice'` (types included).
+
+| Call | Does |
+|---|---|
+| `StoitVoice.WAKE_WORDS` | The presets: `hey-twin`, `yo-twin`, `ay-twin`, `hey-stoit`. |
+| `loadChoice(storage, appDefault)` / `saveChoice(storage, choice)` | The person's pick `{ on, id, custom }`. Off until they turn it on. |
+| `parseWakeCommand(text)` | "wake word yo twin", "wake word off", "wake word hey jar". |
+| `createWake({ phrase, onWake, onState })` | Listens for the phrase. `start`, `stop`, `pause`, `resume`, `setPhrase`. |
+| `createCall({ ask, first, onLine, onState, onEnd })` | Greets or answers `first`, then listen → ask → speak, until "bye", silence or `end()`. |
+| `matchWake(text, phrase)` | `{ heard, rest }` or `null`. Knows how speech-to-text writes each preset ("stow it" = STOIT). |
+
+**How it listens.** The browser's speech recognition (Web Speech API), only while the page is open and visible. It pauses during a call and while the page is hidden, and stops for good if the mic is denied until the person taps to try again. The browser's speech service processes the audio (Google in Chrome, Apple in Safari), so tell people that where you turn it on. Firefox has no speech recognition: `onState('unsupported')`.
+
+**Limits.** Works best in Chrome and Edge. Safari may need a tap after opening the page. Android Chrome may play a sound each time listening restarts. Nothing listens when the app is closed: that needs a native app.
+
 ## Privacy and security
 
 - **The task travels in the URL `#fragment`.** Browsers never send the fragment to servers, so a tool's host never sees what you're working on.

@@ -1,13 +1,37 @@
 {
   "name": "stoit-sdk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Connect any app to STOIT, or run it on its own. One file, no dependencies.",
   "main": "stoit-sdk.js",
-  "files": ["stoit-sdk.js", "schema/stoit.schema.json"],
+  "files": [
+    "stoit-sdk.js",
+    "stoit-voice.js",
+    "stoit-voice.d.ts",
+    "schema/stoit.schema.json"
+  ],
   "scripts": {
     "test": "node --test test/*.test.js"
   },
-  "keywords": ["stoit", "productivity", "tools", "sdk", "integration"],
+  "keywords": [
+    "stoit",
+    "productivity",
+    "tools",
+    "sdk",
+    "integration",
+    "voice",
+    "wake-word"
+  ],
   "license": "MIT",
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./stoit-sdk.js",
+    "./voice": {
+      "types": "./stoit-voice.d.ts",
+      "default": "./stoit-voice.js"
+    },
+    "./schema/stoit.schema.json": "./schema/stoit.schema.json",
+    "./package.json": "./package.json"
+  }
 }
