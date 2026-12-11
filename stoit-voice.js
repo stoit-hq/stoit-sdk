@@ -269,6 +269,19 @@
   const END_RE = /^(?:ok(?:ay)? |alright )?(?:thanks? ?(?:you)? |thank you )?(?:bye(?: bye)?|goodbye|good bye|hang up|end(?: the)? call|that'?s all|that is all|that'?s it|later|peace(?: out)?|stop|cancel|never ?mind|i'?m good|we'?re good|talk (?:to you )?later)(?: (?:twin|stoit|sto|for now|then))?$/;
   const isEndOfCall = (text) => END_RE.test(norm(text));
 
+  /* Makes chat text sound right out loud: no emoji, arrows read as "then", dots as pauses. */
+  function speakable(text) {
+    return String(text == null ? '' : text)
+      .replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '')
+      .replace(/[★✓✔✕✗]/g, '')
+      .replace(/\s*(?:→|->|⇒)\s*/g, ', then ')
+      .replace(/\s*[·•|]\s*/g, ', ')
+      .replace(/\s*&\s*/g, ' and ')
+      .replace(/\s+/g, ' ')
+      .replace(/^[\s,]+|[\s,]+$/g, '')
+      .trim();
+  }
+
   /* Splits a reply into short pieces, because some browsers cut off long utterances. */
   function sentences(text) {
     const out = [];
@@ -318,7 +331,7 @@
         if (ended || !text) return resolve();
         if (!synth) return resolve();
         set('speaking');
-        const parts = sentences(text);
+        const parts = sentences(speakable(text));
         const voice = pickVoice();
         let left = parts.length;
         let done = false;
@@ -422,7 +435,7 @@
 
   return {
     VERSION, STORAGE_KEY, WAKE_WORDS,
-    matchWake, toSpec, labelOf, isEndOfCall, parseWakeCommand,
+    matchWake, toSpec, labelOf, isEndOfCall, parseWakeCommand, speakable,
     loadChoice, saveChoice, supported,
     createWake, createCall,
   };

@@ -267,6 +267,12 @@ test('when the twin cannot be reached, the call says so instead of hanging', asy
   assert.equal(f.spoken.join(' '), "I couldn't get that. Say it again?");
 });
 
+test('chat text is cleaned up before it is spoken', () => {
+  assert.equal(V.speakable('▶ Start Workout → Lunch · 12:30 ✓ 🔥'), 'Start Workout, then Lunch, 12:30');
+  assert.equal(V.speakable('Steps: Set alarm → White noise.'), 'Steps: Set alarm, then White noise.');
+  assert.equal(V.speakable('Kit & Fit'), 'Kit and Fit');
+});
+
 test('long replies are split so browsers do not cut them off', async () => {
   const f = fakeEnv();
   const long = 'word '.repeat(120).trim() + '.';

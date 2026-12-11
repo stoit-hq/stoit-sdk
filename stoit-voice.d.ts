@@ -84,6 +84,8 @@ declare const StoitVoice: {
   toSpec(phrase?: StoitVoice.Phrase): StoitVoice.WakeSpec;
   labelOf(phrase?: StoitVoice.Phrase): string;
   isEndOfCall(text: string): boolean;
+  /** Chat text made to sound right out loud (no emoji; "→" reads as "then"). */
+  speakable(text: string): string;
   /** "wake word yo twin" → { on: true, id: "yo-twin" }; "wake word off" → { on: false }; else null. */
   parseWakeCommand(text: string): Partial<StoitVoice.Choice> | null;
   loadChoice(storage: Pick<Storage, "getItem"> | null | undefined, appDefault: StoitVoice.PresetId): StoitVoice.Choice;
