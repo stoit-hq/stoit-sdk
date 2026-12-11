@@ -1,6 +1,6 @@
 # STOIT SDK
 
-Build a tool that works on its own **and** plugs into [STOIT](https://github.com/jarridxjackson).
+Build a tool that works on its own **and** plugs into [STOIT](https://github.com/stoit-hq).
 
 Every STOIT tool solves one painful problem. People can use it by itself. When it's opened from STOIT, it gets the task at hand ("Get dressed, 7:30–7:45, before *Client pitch at 9:00*"), does its job, and sends the result back. STOIT then marks the task done, ideally beating the clock.
 

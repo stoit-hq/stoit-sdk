@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jarridxjackson/stoit-sdk/schema/stoit.schema.json",
+  "$id": "https://github.com/stoit-hq/stoit-sdk/schema/stoit.schema.json",
   "title": "STOIT tool manifest (stoit.json)",
   "description": "Describes a tool so STOIT can list it, pitch it and open it for the right tasks. Checked by Stoit.validateManifest.",
   "type": "object",

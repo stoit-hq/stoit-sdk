@@ -1,6 +1,6 @@
 /*!
  * STOIT SDK v1 — connect any app to STOIT, or run it on its own.
- * https://github.com/jarridxjackson/stoit-sdk · MIT License
+ * https://github.com/stoit-hq/stoit-sdk · MIT License
  *
  * One file, no dependencies. Works as a <script> (window.Stoit) or a CommonJS module.
  *
